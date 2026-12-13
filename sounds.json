@@ -17,6 +17,8 @@
     "hit":               "/se/hit.wav",
     "hit_strong":        "/se/hit_strong.wav",
     "hit_weak":          "/se/hit_weak.wav",
+    "item_get":          "/se/item_get.wav",
+    "key_item_get":      "/se/key_item_get.mp3",
     "ledge_jump":        "/se/ledge_jump.ogg",
     "movement_blocked":  "/se/movement_blocked.ogg",
     "level_up":          "/se/level_up.wav",
