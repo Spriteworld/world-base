@@ -10,10 +10,12 @@
     "battle_victory_wild":    "/bgm/battle-wild-won.ogg"
   },
   "se": {
+    "ball":              "/se/ball.wav",
     "bicycle":           "/se/bicycle.ogg",
     "cut":               "/se/cut.ogg",
     "danger":            "/se/danger.wav",
     "faint":             "/se/faint.wav",
+    "heal":              "/se/heal.mp3",
     "hit":               "/se/hit.wav",
     "hit_strong":        "/se/hit_strong.wav",
     "hit_weak":          "/se/hit_weak.wav",

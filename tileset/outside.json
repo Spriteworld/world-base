@@ -5919,7 +5919,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -5928,7 +5928,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -5937,7 +5937,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -9015,7 +9015,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -9024,7 +9024,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -9033,7 +9033,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -20247,7 +20247,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -20256,7 +20256,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -20265,7 +20265,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -20274,7 +20274,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -20283,7 +20283,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -34435,51 +34435,6 @@
                 }]
         }, 
         {
-         "id":3825,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3826,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3827,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3828,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3829,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
          "id":3830,
          "properties":[
                 {
@@ -35079,7 +35034,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -35088,7 +35043,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -35097,7 +35052,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {

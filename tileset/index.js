@@ -25,6 +25,8 @@ import * as ow_pokemon_dimensions from '@Worlds/_base/pokemon/overworld/pokemon/
 import * as ow_pokemon_shiny_dimensions from '@Worlds/_base/pokemon/overworld/pokemon_shiny/files.json';
 
 import statuses_sheet from '@Tileset/statuses.png';
+import pokecenter_ball    from '@Tileset/pokecenter_ball.png';
+import pokecenter_monitor from '@Tileset/pokecenter_monitor.png';
 
 import base_surf    from '@Worlds/_base/characters/sprites/base_surf.png';
 import red          from '@Worlds/_base/characters/sprites/red.png';
@@ -106,4 +108,6 @@ export default {
   pokemon_shiny,
 
   statuses_sheet,
+  pokecenter_ball,
+  pokecenter_monitor,
 };

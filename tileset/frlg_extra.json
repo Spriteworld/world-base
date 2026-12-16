@@ -1,12 +1,12 @@
 {
  "columns": 8,
  "image": "frlg_extra.png",
- "imageheight": 7648,
+ "imageheight": 7680,
  "imagewidth": 256,
  "margin": 0,
  "name": "frlg_extra",
  "spacing": 0,
- "tilecount": 1911,
+ "tilecount": 1918,
  "tiledversion": "1.12.1",
  "tileheight": 32,
  "tilewidth": 32,
@@ -19785,6 +19785,76 @@
      "name": "ge_collide",
      "type": "bool",
      "value": false
+    }
+   ]
+  },
+  {
+   "id": 1911,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1912,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1913,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1914,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1915,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1916,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1917,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
     }
    ]
   }

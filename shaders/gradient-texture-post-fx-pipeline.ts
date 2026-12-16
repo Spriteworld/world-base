@@ -51,7 +51,10 @@ export class GradientTexturePostFxPipeline extends CustomPipeline {
   protected _bindKey(key: string) {
     const exists = this.game.textures.exists(key);
     const frame  = this.game.textures.getFrame(key);
-    console.log('[GradientFx] _bindKey', { key, exists, hasFrame: !!frame, hasGlTexture: !!frame?.glTexture });
+    // Routine binding logs only with the game's debug.console.battle flag on (character/src/data/debug.js).
+    if ((this.game.config as unknown as { debug?: { console?: { battle?: boolean } } }).debug?.console?.battle) {
+      console.log('[GradientFx] _bindKey', { key, exists, hasFrame: !!frame, hasGlTexture: !!frame?.glTexture });
+    }
     if (!exists || !frame) {
       this._gradientTexture = undefined as unknown as Phaser.Renderer.WebGL.Wrappers.WebGLTextureWrapper;
       console.warn('[GradientTexturePostFxPipeline] missing texture for key:', key);

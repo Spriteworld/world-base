@@ -15998,33 +15998,6 @@
                 }]
         }, 
         {
-         "id":1684,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":1685,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":1686,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
          "id":1687,
          "properties":[
                 {
@@ -17839,7 +17812,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -17848,7 +17821,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -17875,7 +17848,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -22266,7 +22239,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -22275,7 +22248,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -22284,7 +22257,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -26343,7 +26316,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -26352,7 +26325,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -26361,7 +26334,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -26730,7 +26703,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -26739,7 +26712,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -26748,7 +26721,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -29034,7 +29007,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -29043,7 +29016,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -29052,7 +29025,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -30375,7 +30348,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -30384,7 +30357,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -30393,7 +30366,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -34087,33 +34060,6 @@
                 }]
         }, 
         {
-         "id":3650,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3651,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3652,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
          "id":3653,
          "properties":[
                 {
@@ -35365,33 +35311,6 @@
                 }]
         }, 
         {
-         "id":3792,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3793,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3794,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
          "id":3795,
          "properties":[
                 {
@@ -35501,33 +35420,6 @@
         }, 
         {
          "id":3807,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3808,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3809,
-         "properties":[
-                {
-                 "name":"ge_collide",
-                 "type":"bool",
-                 "value":true
-                }]
-        }, 
-        {
-         "id":3810,
          "properties":[
                 {
                  "name":"ge_collide",
@@ -35946,7 +35838,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -35955,7 +35847,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -35964,7 +35856,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -35973,7 +35865,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -35982,7 +35874,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -35991,7 +35883,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
@@ -36000,7 +35892,7 @@
                 {
                  "name":"ge_collide",
                  "type":"bool",
-                 "value":false
+                 "value":true
                 }]
         }, 
         {
