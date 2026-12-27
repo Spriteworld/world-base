@@ -36,6 +36,13 @@ const float WATER_RING_R0    = 2.0;
 const float WATER_RING_R1    = 11.0;
 const float WATER_RING_W0    = 1.4;
 const float WATER_RING_W1    = 0.5;
+// Where a ring can reach, for skipping neighbour cells whose ring can't touch this pixel (as in the rain
+// shader): radius + line width is at most 11.5 px, squashed 1.1x vertically; a drop lands between
+// x = 2 and CELL.x - 2 (plus the wind) and between IMP_Y_MIN and IMP_Y_MAX.
+const float RING_REACH_X = 12.5;
+const float RING_REACH_Y = 12.5 / 1.1;
+const float IMP_Y_MIN    = 52.8;   // CELL.y * 0.55
+const float IMP_Y_MAX    = 94.5;   // CELL.y - 1.5
 
 float hash(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -126,14 +133,23 @@ void main() {
   vec3 wet = mix(col * 0.7, vec3(0.45, 0.52, 0.65), 0.4);
   col = mix(col, wet, puddle * 0.22);
 
-  // Rain-drop ring ripples on the puddle (3x3 neighborhood)
+  // Rain-drop ring ripples on the puddle: the neighbouring cells whose ring
+  // can reach this pixel (at most one row of three).
   vec2 cellCoord = floor(worldPx / CELL);
   vec2 cellLocal = worldPx - cellCoord * CELL;
   float ringA = 0.0;
+  float dyMin = ceil((cellLocal.y - IMP_Y_MAX - RING_REACH_Y) / CELL.y);
+  float dyMax = floor((cellLocal.y - IMP_Y_MIN + RING_REACH_Y) / CELL.y);
+  float dxMin = ceil((cellLocal.x - (CELL.x - 2.0 + uWind) - RING_REACH_X) / CELL.x);
+  float dxMax = floor((cellLocal.x - (2.0 + uWind) + RING_REACH_X) / CELL.x);
 
-  for (int dy = -1; dy <= 1; dy++) {
-    for (int dx = -1; dx <= 1; dx++) {
-      vec2 ncCoord = cellCoord + vec2(float(dx), float(dy));
+  for (int j = 0; j < 2; j++) {
+    float dy = dyMin + float(j);
+    if (dy > dyMax) break;
+    for (int k = 0; k < 3; k++) {
+      float dx = dxMin + float(k);
+      if (dx > dxMax) break;
+      vec2 ncCoord = cellCoord + vec2(dx, dy);
 
       float ns1   = hash(ncCoord);
       float ns3   = hash(ncCoord + vec2(31.0, 17.0));
@@ -147,8 +163,12 @@ void main() {
       float nGate = hash(ncCoord + nci * 41.0);
       if (nGate >= uIntensity) continue;
 
-      float nr2c = hash(ncCoord + vec2(7.0, 13.0)  + nci * 53.0);
       float nr3c = hash(ncCoord + vec2(31.0, 17.0) + nci * 67.0);
+      float fallDur = mix(0.55, 0.95, nr3c) * 0.85 / max(uSpeed, 0.01);
+      if (nT < fallDur) continue;
+      if (nT > fallDur + SPLASH_DUR_WATER) continue;
+
+      float nr2c = hash(ncCoord + vec2(7.0, 13.0)  + nci * 53.0);
       float nr4c = hash(ncCoord + vec2(11.0, 19.0) + nci * 23.0);
       float nDropX = mix(2.0, CELL.x - 2.0, nr2c);
       float nImpX  = nDropX + uWind;
@@ -165,17 +185,13 @@ void main() {
         if (texture2D(uPuddleMask, pmUv).r < 0.5) continue;
       }
 
-      float fallDur = mix(0.55, 0.95, nr3c) * 0.85 / max(uSpeed, 0.01);
-      if (nT < fallDur) continue;
-      if (nT > fallDur + SPLASH_DUR_WATER) continue;
-
       float sp        = (nT - fallDur) / SPLASH_DUR_WATER;
       float rad       = mix(WATER_RING_R0, WATER_RING_R1, sp);
       float thickness = mix(WATER_RING_W0, WATER_RING_W1, sp);
 
       vec2  dvec = vec2(
-        cellLocal.x - float(dx) * CELL.x - nImpX,
-        (cellLocal.y - float(dy) * CELL.y - nImpY) * 1.1
+        cellLocal.x - dx * CELL.x - nImpX,
+        (cellLocal.y - dy * CELL.y - nImpY) * 1.1
       );
       float dist = length(dvec);
       float ring = 1.0 - smoothstep(thickness * 0.4, thickness, abs(dist - rad));

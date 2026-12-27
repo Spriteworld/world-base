@@ -60,6 +60,13 @@ const float WATER_RING_R0     = 2.0;
 const float WATER_RING_R1     = 11.0;
 const float WATER_RING_W0     = 1.4;
 const float WATER_RING_W1     = 0.5;
+// Where a ring can reach, for skipping neighbour cells whose ring can't touch this pixel. A ring is drawn
+// out to its radius + line width (at most 11.5 px; 12.5 leaves a margin), squashed 1.1x vertically. A
+// drop lands between x = 2 and CELL.x - 2 (plus the wind) and between IMP_Y_MIN and IMP_Y_MAX.
+const float RING_REACH_X = 12.5;
+const float RING_REACH_Y = 12.5 / 1.1;
+const float IMP_Y_MIN    = 52.8;   // CELL.y * 0.55
+const float IMP_Y_MAX    = 94.5;   // CELL.y - 1.5
 
 // Higher-quality 2D hash. Cheap multiply-and-add chain that avoids the visible
 // directional banding of the classic sin-based hash — important here because
@@ -104,7 +111,7 @@ void main() {
   // ───── Own cell: streak (fall) + land splash ──────────────────────────────
   // These two effects stay tight enough that they never extend beyond their
   // own cell boundary, so we only need own-cell data. The water ripple is
-  // handled separately below in the 3×3 neighborhood loop.
+  // handled separately below in the neighborhood loop.
   //
   // Each cell's drop is RE-RANDOMIZED every cycle (gate, dropX, fall length)
   // so we don't get a permanent fixed-position dripping pattern. Reference
@@ -125,82 +132,96 @@ void main() {
   // on phones (cycleIdx grows unbounded with uTime; cycleIdx * 67 quickly
   // overflows fp16 range, collapsing all cells to the same hash output and
   // marching every drop in lockstep).
-  float ci = mod(cycleIdx, 1024.0);
-  float gate    = hash(cellCoord + ci * 41.0);
-  float r2c     = hash(cellCoord + vec2(7.0, 13.0)  + ci * 53.0);
-  float r3c     = hash(cellCoord + vec2(31.0, 17.0) + ci * 67.0);
-  float r4c     = hash(cellCoord + vec2(11.0, 19.0) + ci * 23.0);
-  float r5c     = hash(cellCoord + vec2(43.0, 29.0) + ci * 37.0);
-  vec3 offWhite  = vec3(0.88, 0.90, 0.93);
-  vec3 faintBlue = vec3(0.62, 0.72, 0.88);
-  vec3 dropColor = r5c < 0.33 ? uTint : (r5c < 0.66 ? offWhite : faintBlue);
-  float ownDropX = mix(2.0, CELL.x - 2.0, r2c);
-  float ownImpX  = ownDropX + uWind;
-  // Randomize the impact-Y per cycle so splashes don't all line up on the
-  // cell-bottom row. Range spans ~40% of cell height — short drops impact
-  // higher in their cell, long ones reach the floor.
-  float ownImpY  = mix(CELL.y * 0.55, CELL.y - 1.5, r4c);
+  // Most cells have no drop this cycle (gate), and a falling drop doesn't need
+  // to know what it will land on, so the rest is worked out only as needed.
+  float ci   = mod(cycleIdx, 1024.0);
+  float gate = hash(cellCoord + ci * 41.0);
+  if (gate < uIntensity) {
+    float r3c        = hash(cellCoord + vec2(31.0, 17.0) + ci * 67.0);
+    float ownFallDur = mix(0.55, 0.95, r3c) * 0.85 / max(uSpeed, 0.01);
+    if (ownT < ownFallDur + SPLASH_DUR_LAND) {
+      float r2c     = hash(cellCoord + vec2(7.0, 13.0)  + ci * 53.0);
+      float r4c     = hash(cellCoord + vec2(11.0, 19.0) + ci * 23.0);
+      float r5c     = hash(cellCoord + vec2(43.0, 29.0) + ci * 37.0);
+      vec3 offWhite  = vec3(0.88, 0.90, 0.93);
+      vec3 faintBlue = vec3(0.62, 0.72, 0.88);
+      vec3 dropColor = r5c < 0.33 ? uTint : (r5c < 0.66 ? offWhite : faintBlue);
+      float ownDropX = mix(2.0, CELL.x - 2.0, r2c);
+      float ownImpX  = ownDropX + uWind;
+      // Randomize the impact-Y per cycle so splashes don't all line up on the
+      // cell-bottom row. Range spans ~40% of cell height — short drops impact
+      // higher in their cell, long ones reach the floor.
+      float ownImpY  = mix(CELL.y * 0.55, CELL.y - 1.5, r4c);
 
-  vec2 ownImpWorld = cellCoord * CELL + vec2(ownImpX, ownImpY);
-  float ownOnWater = 0.0;
-  if (uHasWater > 0.5) {
-    vec2 mUv = ownImpWorld / uMapSize;
-    if (mUv.x >= 0.0 && mUv.x <= 1.0 && mUv.y >= 0.0 && mUv.y <= 1.0) {
-      ownOnWater = step(0.5, texture2D(uWaterMask, mUv).r);
+      if (ownT < ownFallDur) {
+        // Falling streak. Drop terminates at ownImpY (varies per-cycle), so the
+        // streak's leading edge is fp * ownImpY rather than fp * CELL.y.
+        float fp     = ownT / ownFallDur;
+        float dropY  = fp * ownImpY;
+        float dyHead = dropY - cellLocal.y;
+        float xAtY   = ownDropX + uWind * (cellLocal.y / ownImpY);
+        float xDist  = abs(cellLocal.x - xAtY);
+        if (dyHead >= 0.0 && dyHead <= STREAK_LEN && xDist < 1.4) {
+          float head  = 1.0 - (dyHead / STREAK_LEN);
+          float xFade = 1.0 - smoothstep(0.0, 1.4, xDist);
+          float a     = head * xFade * 0.55;
+          col = mix(col, dropColor, a);
+        }
+      } else {
+        // Land splash — tight quick ring (own cell only; small enough to fit).
+        // A drop that lands on water or a puddle ripples instead (the
+        // neighborhood loop below draws that).
+        vec2 ownImpWorld = cellCoord * CELL + vec2(ownImpX, ownImpY);
+        float ownOnWater = 0.0;
+        if (uHasWater > 0.5) {
+          vec2 mUv = ownImpWorld / uMapSize;
+          if (mUv.x >= 0.0 && mUv.x <= 1.0 && mUv.y >= 0.0 && mUv.y <= 1.0) {
+            ownOnWater = step(0.5, texture2D(uWaterMask, mUv).r);
+          }
+        }
+        float ownOnPuddle = 0.0;
+        if (uHasPuddleMask > 0.5 && ownOnWater < 0.5) {
+          vec2 pmUv = ownImpWorld / uMapSize;
+          if (pmUv.x >= 0.0 && pmUv.x <= 1.0 && pmUv.y >= 0.0 && pmUv.y <= 1.0) {
+            float groundHit = texture2D(uPuddleMask, pmUv).r;
+            vec2 impTile = floor(ownImpWorld / vec2(32.0, 32.0));
+            float impHash = hash(impTile + vec2(77.0, 131.0));
+            float thresh = 0.88 - uIntensity * 0.25;
+            ownOnPuddle = step(0.5, groundHit) * step(thresh, impHash);
+          }
+        }
+        if (max(ownOnWater, ownOnPuddle) < 0.5) {
+          float sp   = (ownT - ownFallDur) / SPLASH_DUR_LAND;
+          vec2  d    = vec2(cellLocal.x - ownImpX, (cellLocal.y - ownImpY) * 1.8);
+          float dist = length(d);
+          float r    = mix(SPLASH_R0, SPLASH_R1, sp);
+          float ring = 1.0 - smoothstep(0.6, 1.4, abs(dist - r));
+          float a    = ring * (1.0 - sp) * 0.7;
+          col = mix(col, dropColor, a);
+        }
+      }
     }
   }
-  float ownOnPuddle = 0.0;
-  if (uHasPuddleMask > 0.5 && ownOnWater < 0.5) {
-    vec2 pmUv = ownImpWorld / uMapSize;
-    if (pmUv.x >= 0.0 && pmUv.x <= 1.0 && pmUv.y >= 0.0 && pmUv.y <= 1.0) {
-      float groundHit = texture2D(uPuddleMask, pmUv).r;
-      vec2 impTile = floor(ownImpWorld / vec2(32.0, 32.0));
-      float impHash = hash(impTile + vec2(77.0, 131.0));
-      float thresh = 0.88 - uIntensity * 0.25;
-      ownOnPuddle = step(0.5, groundHit) * step(thresh, impHash);
-    }
-  }
-  float ownOnRippleSurface = max(ownOnWater, ownOnPuddle);
-  float ownSplashDur = mix(SPLASH_DUR_LAND, SPLASH_DUR_WATER, ownOnRippleSurface);
-  float ownFallDur   = mix(0.55, 0.95, r3c) * 0.85 / max(uSpeed, 0.01);
 
-  bool ownActive = (gate < uIntensity) && (ownT < ownFallDur + ownSplashDur);
-
-  if (ownActive && ownT < ownFallDur) {
-    // Falling streak. Drop terminates at ownImpY (varies per-cycle), so the
-    // streak's leading edge is fp * ownImpY rather than fp * CELL.y.
-    float fp     = ownT / ownFallDur;
-    float dropY  = fp * ownImpY;
-    float dyHead = dropY - cellLocal.y;
-    float xAtY   = ownDropX + uWind * (cellLocal.y / ownImpY);
-    float xDist  = abs(cellLocal.x - xAtY);
-    if (dyHead >= 0.0 && dyHead <= STREAK_LEN && xDist < 1.4) {
-      float head  = 1.0 - (dyHead / STREAK_LEN);
-      float xFade = 1.0 - smoothstep(0.0, 1.4, xDist);
-      float a     = head * xFade * 0.55;
-      col = mix(col, dropColor, a);
-    }
-  } else if (ownActive && ownOnRippleSurface < 0.5) {
-    // Land splash — tight quick ring (own cell only; small enough to fit).
-    float sp   = (ownT - ownFallDur) / ownSplashDur;
-    vec2  d    = vec2(cellLocal.x - ownImpX, (cellLocal.y - ownImpY) * 1.8);
-    float dist = length(d);
-    float r    = mix(SPLASH_R0, SPLASH_R1, sp);
-    float ring = 1.0 - smoothstep(0.6, 1.4, abs(dist - r));
-    float a    = ring * (1.0 - sp) * 0.7;
-    col = mix(col, dropColor, a);
-  }
-
-  // ───── 3×3 neighborhood: water ring aggregation ───────────────────────────
+  // ───── Neighborhood: water ring aggregation ───────────────────────────────
   // Water ripples grow up to ~11 px and the cell is 20×96 px, so a ring at
-  // a cell edge can extend into adjacent cells. Each pixel checks its own
-  // cell + the 8 neighbors and takes the brightest contribution. Per-cycle
+  // a cell edge can extend into adjacent cells. Each pixel checks the cells
+  // whose ring could reach it (at most one row of three: from the drop
+  // ranges and RING_REACH) and takes the brightest contribution. Per-cycle
   // re-randomization (same scheme as the own-cell branch) keeps the rings
   // from forming a regular grid.
   float waterRingA = 0.0;
-  for (int dy = -1; dy <= 1; dy++) {
-    for (int dx = -1; dx <= 1; dx++) {
-      vec2 ncCoord = cellCoord + vec2(float(dx), float(dy));
+  float dyMin = ceil((cellLocal.y - IMP_Y_MAX - RING_REACH_Y) / CELL.y);
+  float dyMax = floor((cellLocal.y - IMP_Y_MIN + RING_REACH_Y) / CELL.y);
+  float dxMin = ceil((cellLocal.x - (CELL.x - 2.0 + uWind) - RING_REACH_X) / CELL.x);
+  float dxMax = floor((cellLocal.x - (2.0 + uWind) + RING_REACH_X) / CELL.x);
+  for (int j = 0; j < 2; j++) {
+    float dy = dyMin + float(j);
+    if (dy > dyMax) break;
+    for (int k = 0; k < 3; k++) {
+      float dx = dxMin + float(k);
+      if (dx > dxMax) break;
+      vec2 ncCoord = cellCoord + vec2(dx, dy);
 
       float ns1   = hash(ncCoord);
       float ns3   = hash(ncCoord + vec2(31.0, 17.0));
@@ -214,8 +235,12 @@ void main() {
       float nGate = hash(ncCoord + nci * 41.0);
       if (nGate >= uIntensity) continue;
 
-      float nr2c = hash(ncCoord + vec2(7.0, 13.0)  + nci * 53.0);
       float nr3c = hash(ncCoord + vec2(31.0, 17.0) + nci * 67.0);
+      float fallDur  = mix(0.55, 0.95, nr3c) * 0.85 / max(uSpeed, 0.01);
+      if (nT < fallDur) continue;
+      if (nT > fallDur + SPLASH_DUR_WATER) continue;
+
+      float nr2c = hash(ncCoord + vec2(7.0, 13.0)  + nci * 53.0);
       float nr4c = hash(ncCoord + vec2(11.0, 19.0) + nci * 23.0);
       float nDropX = mix(2.0, CELL.x - 2.0, nr2c);
       float nImpX  = nDropX + uWind;
@@ -242,17 +267,13 @@ void main() {
       }
       if (nOnWater < 0.5 && nOnPuddle < 0.5) continue;
 
-      float fallDur  = mix(0.55, 0.95, nr3c) * 0.85 / max(uSpeed, 0.01);
-      if (nT < fallDur) continue;
-      if (nT > fallDur + SPLASH_DUR_WATER) continue;
-
       float sp        = (nT - fallDur) / SPLASH_DUR_WATER;
       float rad       = mix(WATER_RING_R0, WATER_RING_R1, sp);
       float thickness = mix(WATER_RING_W0, WATER_RING_W1, sp);
 
       vec2  dvec = vec2(
-        cellLocal.x - float(dx) * CELL.x - nImpX,
-        (cellLocal.y - float(dy) * CELL.y - nImpY) * 1.1
+        cellLocal.x - dx * CELL.x - nImpX,
+        (cellLocal.y - dy * CELL.y - nImpY) * 1.1
       );
       float dist = length(dvec);
       float ring = 1.0 - smoothstep(thickness * 0.4, thickness, abs(dist - rad));

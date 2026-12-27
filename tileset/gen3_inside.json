@@ -385,6 +385,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"painting"
                 }]
         }, 
         {
@@ -394,6 +399,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"town_map"
                 }]
         }, 
         {
@@ -403,6 +413,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"town_map"
                 }]
         }, 
         {
@@ -421,6 +436,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"painting"
                 }]
         }, 
         {
@@ -430,6 +450,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"painting"
                 }]
         }, 
         {
@@ -754,6 +779,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"kitchen"
                 }]
         }, 
         {
@@ -763,6 +793,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"kitchen"
                 }]
         }, 
         {
@@ -808,6 +843,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"bookshelf"
                 }]
         }, 
         {
@@ -817,6 +857,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"bookshelf"
                 }]
         }, 
         {
@@ -844,6 +889,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"tv"
                 }]
         }, 
         {
@@ -853,6 +903,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"cabinet"
                 }]
         }, 
         {
@@ -952,6 +1007,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"blinking_lights"
                 }]
         }, 
         {
@@ -961,6 +1021,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"blinking_lights"
                 }]
         }, 
         {
@@ -970,6 +1035,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"bookshelf"
                 }]
         }, 
         {
@@ -988,6 +1058,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"dresser"
                 }]
         }, 
         {
@@ -1222,6 +1297,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"blinking_lights"
                 }]
         }, 
         {
@@ -1384,6 +1464,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"computer"
                 }]
         }, 
         {
@@ -1501,6 +1586,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"computer"
                 }]
         }, 
         {
@@ -1510,6 +1600,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"cup"
                 }]
         }, 
         {
@@ -1699,6 +1794,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"computer"
                 }]
         }, 
         {
@@ -2720,6 +2820,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"food"
                 }]
         }, 
         {
@@ -2954,6 +3059,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"power_plant_machine"
                 }]
         }, 
         {
@@ -2963,6 +3073,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"power_plant_machine"
                 }]
         }, 
         {
@@ -2972,6 +3087,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"power_plant_machine"
                 }]
         }, 
         {
@@ -3125,6 +3245,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"bookshelf"
                 }]
         }, 
         {
@@ -3134,6 +3259,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"bookshelf"
                 }]
         }, 
         {
@@ -4403,6 +4533,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"indigo_goal"
                 }]
         }, 
         {
@@ -4547,6 +4682,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -4556,6 +4696,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -4619,6 +4764,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -4628,6 +4778,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -4691,6 +4846,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -4700,6 +4860,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -4826,6 +4991,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -4844,6 +5014,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -7136,6 +7311,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -7190,6 +7370,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -7208,6 +7393,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -7352,6 +7542,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"telephone"
                 }]
         }, 
         {
@@ -14012,6 +14207,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"computer"
                 }]
         }, 
         {
@@ -14021,6 +14221,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"computer"
                 }]
         }, 
         {
@@ -15623,6 +15828,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"blueprints"
                 }]
         }, 
         {
@@ -15632,6 +15842,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"blueprints"
                 }]
         }, 
         {
@@ -15677,6 +15892,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"computer"
                 }]
         }, 
         {
@@ -15749,6 +15969,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"computer"
                 }]
         }, 
         {
@@ -15758,6 +15983,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"computer"
                 }]
         }, 
         {
@@ -15893,6 +16123,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"telephone"
                 }]
         }, 
         {
@@ -17682,6 +17917,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"power_plant_machine"
                 }]
         }, 
         {
@@ -17691,6 +17931,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"power_plant_machine"
                 }]
         }, 
         {
@@ -18069,6 +18314,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"blueprints"
                 }]
         }, 
         {
@@ -20679,6 +20929,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"tools"
                 }]
         }, 
         {
@@ -20688,6 +20943,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"tools"
                 }]
         }, 
         {
@@ -20697,6 +20957,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"tools"
                 }]
         }, 
         {
@@ -20841,6 +21106,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"town_map"
                 }]
         }, 
         {
@@ -21030,6 +21300,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"bookshelf"
                 }]
         }, 
         {
@@ -21039,6 +21314,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"bookshelf"
                 }]
         }, 
         {
@@ -21930,6 +22210,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"burglary"
                 }]
         }, 
         {
@@ -21939,6 +22224,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"burglary"
                 }]
         }, 
         {
@@ -22002,6 +22292,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"burglary"
                 }]
         }, 
         {
@@ -22011,6 +22306,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"burglary"
                 }]
         }, 
         {
@@ -22272,6 +22572,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"tools"
                 }]
         }, 
         {
@@ -22281,6 +22586,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"tools"
                 }]
         }, 
         {
@@ -23325,6 +23635,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"blueprints"
                 }]
         }, 
         {
@@ -24378,6 +24693,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -24387,6 +24707,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -24684,6 +25009,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"cup"
                 }]
         }, 
         {
@@ -24756,6 +25086,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"tasty_food"
                 }]
         }, 
         {
@@ -24954,6 +25289,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"kitchen"
                 }]
         }, 
         {
@@ -24963,6 +25303,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"kitchen"
                 }]
         }, 
         {
@@ -24972,6 +25317,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"dresser"
                 }]
         }, 
         {
@@ -24981,6 +25331,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"dresser"
                 }]
         }, 
         {
@@ -25008,6 +25363,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"tasty_food"
                 }]
         }, 
         {

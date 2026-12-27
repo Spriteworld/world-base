@@ -81,6 +81,34 @@
     {
         "color": "#ffa0a0a4",
         "drawFill": true,
+        "id": 143,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "cry"
+            },
+            {
+                "name": "mode",
+                "type": "string",
+                "value": "normal"
+            },
+            {
+                "name": "species",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "cmd-cry",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
         "id": 5,
         "members": [
             {
@@ -152,6 +180,35 @@
             }
         ],
         "name": "cmd-camera_pan",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 127,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "daycare"
+            },
+            {
+                "name": "id",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "keeper",
+                "propertyType": "daycare-keeper",
+                "type": "string",
+                "value": "solo"
+            }
+        ],
+        "name": "cmd-daycare",
         "type": "class",
         "useAs": [
             "property"
@@ -367,6 +424,34 @@
             }
         ],
         "name": "cmd-flock",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 128,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "give_egg"
+            },
+            {
+                "name": "else",
+                "type": "list",
+                "value": []
+            },
+            {
+                "name": "species",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "cmd-give_egg",
         "type": "class",
         "useAs": [
             "property"
@@ -881,6 +966,11 @@
                 "value": false
             },
             {
+                "name": "path",
+                "type": "list",
+                "value": []
+            },
+            {
                 "name": "speed",
                 "type": "int",
                 "value": 0
@@ -922,6 +1012,11 @@
                 "name": "noclip",
                 "type": "bool",
                 "value": false
+            },
+            {
+                "name": "path",
+                "type": "list",
+                "value": []
             },
             {
                 "name": "speed",
@@ -1075,6 +1170,52 @@
             }
         ],
         "name": "cmd-remove_npc",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 130,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "safari_end"
+            }
+        ],
+        "name": "cmd-safari_end",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 131,
+        "members": [
+            {
+                "name": "balls",
+                "type": "int",
+                "value": 0
+            },
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "safari_start"
+            },
+            {
+                "name": "steps",
+                "type": "int",
+                "value": 0
+            }
+        ],
+        "name": "cmd-safari_start",
         "type": "class",
         "useAs": [
             "property"
@@ -1339,7 +1480,17 @@
                 "value": "start_battle"
             },
             {
+                "name": "double",
+                "type": "bool",
+                "value": false
+            },
+            {
                 "name": "force_catch",
+                "type": "bool",
+                "value": false
+            },
+            {
+                "name": "ghost",
                 "type": "bool",
                 "value": false
             },
@@ -1835,9 +1986,12 @@
             "camera_follow_npc",
             "camera_follow_player",
             "camera_pan",
+            "choose_pokemon",
+            "cry",
             "darkness_disable",
             "darkness_enable",
             "darkness_set_radius",
+            "daycare",
             "disable_input",
             "enable_input",
             "escape_rope",
@@ -1845,6 +1999,7 @@
             "fade_in",
             "fade_out",
             "flock",
+            "give_egg",
             "give_item",
             "give_money",
             "give_pokemon",
@@ -1871,6 +2026,13 @@
             "open_shop",
             "parallel",
             "play_sound",
+            "pokemon_service",
+            "coin_clerk",
+            "give_coins",
+            "if_coins",
+            "prize_counter",
+            "slot_machine",
+            "take_coins",
             "quest_advance",
             "quest_complete",
             "quest_fail",
@@ -1880,6 +2042,8 @@
             "remove_item",
             "remove_light",
             "remove_npc",
+            "safari_end",
+            "safari_start",
             "set_flag",
             "set_heal_location",
             "set_light",
@@ -1889,6 +2053,7 @@
             "spawn_npc",
             "spawn_pkmn",
             "start_battle",
+            "fight_trainer",
             "stop_sound",
             "take_money",
             "take_pokemon",
@@ -1896,6 +2061,7 @@
             "teleport_to_pokecenter",
             "text",
             "trade_item",
+            "trade_pokemon",
             "wait",
             "wait_input",
             "walk_to_char",
@@ -1921,6 +2087,18 @@
             "in",
             "neq",
             "nin"
+        ],
+        "valuesAsFlags": false
+    },
+    {
+        "id": 129,
+        "name": "daycare-keeper",
+        "storageType": "string",
+        "type": "enum",
+        "values": [
+            "lady",
+            "man",
+            "solo"
         ],
         "valuesAsFlags": false
     },
@@ -2143,6 +2321,11 @@
                 "name": "quantity",
                 "type": "int",
                 "value": 1
+            },
+            {
+                "name": "underfoot",
+                "type": "bool",
+                "value": false
             }
         ],
         "name": "item",
@@ -2299,6 +2482,16 @@
                 ]
             },
             {
+                "name": "ghosts",
+                "type": "bool",
+                "value": false
+            },
+            {
+                "name": "keep_bgm",
+                "type": "bool",
+                "value": false
+            },
+            {
                 "name": "ow-encounter-rate",
                 "type": "int",
                 "value": 3
@@ -2313,6 +2506,16 @@
                 "propertyType": "trigger",
                 "type": "class",
                 "value": {}
+            },
+            {
+                "name": "surf-encounter-rate",
+                "type": "int",
+                "value": 0
+            },
+            {
+                "name": "underwater",
+                "type": "bool",
+                "value": false
             },
             {
                 "name": "weather_type",
@@ -2440,6 +2643,11 @@
         "drawFill": true,
         "id": 73,
         "members": [
+            {
+                "name": "cry",
+                "type": "bool",
+                "value": true
+            },
             {
                 "name": "facing-direction",
                 "type": "string",
@@ -2574,6 +2782,11 @@
                 "value": ""
             },
             {
+                "name": "text",
+                "type": "string",
+                "value": ""
+            },
+            {
                 "name": "type",
                 "propertyType": "scripted-action-type",
                 "type": "string",
@@ -2593,6 +2806,7 @@
         "type": "enum",
         "values": [
             "attack",
+            "say",
             "use_item"
         ],
         "valuesAsFlags": false
@@ -2603,9 +2817,19 @@
         "id": 78,
         "members": [
             {
+                "name": "player-facing",
+                "type": "string",
+                "value": ""
+            },
+            {
                 "name": "text",
                 "type": "string",
                 "value": ""
+            },
+            {
+                "name": "walk-into",
+                "type": "bool",
+                "value": false
             }
         ],
         "name": "sign",
@@ -2621,6 +2845,26 @@
         "members": [
             {
                 "name": "battle-texture",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "double-battle",
+                "type": "bool",
+                "value": false
+            },
+            {
+                "name": "double-lead",
+                "type": "bool",
+                "value": false
+            },
+            {
+                "name": "double-partner",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "encounter-music",
                 "type": "string",
                 "value": ""
             },
@@ -2708,6 +2952,11 @@
                 "value": []
             },
             {
+                "name": "text-not-enough-pokemon",
+                "type": "string",
+                "value": ""
+            },
+            {
                 "name": "text-post-defeat",
                 "type": "string",
                 "value": ""
@@ -2775,6 +3024,11 @@
                 "propertyType": "ai-list",
                 "type": "string",
                 "value": "trainer"
+            },
+            {
+                "name": "vs-seeker",
+                "type": "bool",
+                "value": false
             }
         ],
         "name": "trainer",
@@ -2884,6 +3138,11 @@
                 "value": {}
             },
             {
+                "name": "player-facing",
+                "type": "string",
+                "value": ""
+            },
+            {
                 "name": "script",
                 "type": "list",
                 "value": []
@@ -2922,6 +3181,16 @@
         "id": 83,
         "members": [
             {
+                "name": "door",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "fall",
+                "type": "bool",
+                "value": false
+            },
+            {
                 "name": "layer",
                 "type": "string",
                 "value": ""
@@ -2945,6 +3214,11 @@
             },
             {
                 "name": "warp-location",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "warp-style",
                 "type": "string",
                 "value": ""
             },
@@ -2975,6 +3249,16 @@
         "drawFill": true,
         "id": 84,
         "members": [
+            {
+                "name": "cycling_road",
+                "type": "bool",
+                "value": false
+            },
+            {
+                "name": "surf",
+                "type": "bool",
+                "value": false
+            },
             {
                 "name": "warp-dir",
                 "propertyType": "facing-direction",
@@ -3268,7 +3552,8 @@
             "heavy_rain",
             "fog",
             "light_fog",
-            "harsh_sunlight"
+            "harsh_sunlight",
+            "underwater_bubbles"
         ],
         "valuesAsFlags": false
     },
@@ -3288,6 +3573,12 @@
         "drawFill": true,
         "id": 95,
         "members": [
+            {
+                "name": "hidden_if",
+                "propertyType": "only-if",
+                "type": "class",
+                "value": {}
+            },
             {
                 "name": "layer",
                 "type": "string",
@@ -3751,6 +4042,12 @@
         "id": 114,
         "members": [
             {
+                "name": "only_if",
+                "propertyType": "only-if",
+                "type": "class",
+                "value": {}
+            },
+            {
                 "name": "pokemon",
                 "type": "list",
                 "value": [
@@ -4017,5 +4314,612 @@
         "useAs": [
             "property"
         ]
+    },
+    {
+        "color": "#ff8a6a3a",
+        "drawFill": true,
+        "id": 123,
+        "members": [
+            {
+                "name": "fall-flag",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "only_if",
+                "propertyType": "only-if",
+                "type": "class",
+                "value": {}
+            }
+        ],
+        "name": "strengthBoulder",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ffd0a000",
+        "drawFill": true,
+        "id": 124,
+        "members": [
+            {
+                "name": "flag",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "boulderSwitch",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ff6a5a4a",
+        "drawFill": true,
+        "id": 125,
+        "members": [
+            {
+                "name": "flag",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "rockBarrier",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ffb08850",
+        "drawFill": true,
+        "id": 142,
+        "members": [],
+        "name": "counter",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ff2060ff",
+        "drawFill": true,
+        "id": 126,
+        "members": [
+            {
+                "name": "direction",
+                "propertyType": "facing-direction",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "no_surf",
+                "type": "bool",
+                "value": false
+            },
+            {
+                "name": "stopped_by",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "waterCurrent",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ff8a6a3a",
+        "drawFill": true,
+        "id": 127,
+        "members": [],
+        "name": "rockSmash",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ff60c0ff",
+        "drawFill": true,
+        "id": 128,
+        "members": [],
+        "name": "waterfall",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ff1050c0",
+        "drawFill": true,
+        "id": 146,
+        "members": [
+            {
+                "name": "warp",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "warp-location",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "deepWater",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ff3fa34d",
+        "drawFill": true,
+        "id": 147,
+        "members": [
+            {
+                "name": "berry",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "tree",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "berryTree",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 148,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "fight_trainer"
+            },
+            {
+                "name": "trainer",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "cmd-fight_trainer",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 150,
+        "members": [
+            {
+                "name": "label",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "warp",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "warp-location",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "elevator-floor",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ff8090ff",
+        "drawFill": true,
+        "id": 149,
+        "members": [
+            {
+                "name": "floors",
+                "type": "list",
+                "value": []
+            },
+            {
+                "name": "needs-item",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "text-locked",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "elevator",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "id": 145,
+        "name": "terrain-kind",
+        "storageType": "string",
+        "type": "enum",
+        "values": [
+            "cracked-floor",
+            "thin-ice",
+            "cracked-ice",
+            "muddy-slope",
+            "bumpy-slope",
+            "rail-vertical",
+            "rail-horizontal",
+            "rail-stub-vertical",
+            "rail-stub-horizontal"
+        ],
+        "valuesAsFlags": false
+    },
+    {
+        "color": "#ffc08040",
+        "drawFill": true,
+        "id": 144,
+        "members": [
+            {
+                "name": "kind",
+                "propertyType": "terrain-kind",
+                "type": "string",
+                "value": "cracked-floor"
+            },
+            {
+                "name": "warp",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "warp-location",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "warp-variant",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "terrain",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ffe0a030",
+        "drawFill": true,
+        "id": 129,
+        "members": [],
+        "name": "bikeSlope",
+        "type": "class",
+        "useAs": [
+            "object"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 132,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "choose_pokemon"
+            },
+            {
+                "name": "else",
+                "type": "list",
+                "value": []
+            },
+            {
+                "name": "text",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "then",
+                "type": "list",
+                "value": []
+            },
+            {
+                "name": "var",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "cmd-choose_pokemon",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 133,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "trade_pokemon"
+            },
+            {
+                "name": "ability",
+                "type": "int",
+                "value": 0
+            },
+            {
+                "name": "else",
+                "type": "list",
+                "value": []
+            },
+            {
+                "name": "from",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "item",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "ivs",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "nickname",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "personality",
+                "type": "int",
+                "value": 0
+            },
+            {
+                "name": "sid",
+                "type": "int",
+                "value": 0
+            },
+            {
+                "name": "slot_var",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "species",
+                "type": "string",
+                "value": ""
+            },
+            {
+                "name": "then",
+                "type": "list",
+                "value": []
+            },
+            {
+                "name": "tid",
+                "type": "int",
+                "value": 0
+            },
+            {
+                "name": "wants",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "cmd-trade_pokemon",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 134,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "pokemon_service"
+            },
+            {
+                "name": "service",
+                "propertyType": "pokemon-service",
+                "type": "string",
+                "value": "name_rater"
+            }
+        ],
+        "name": "cmd-pokemon_service",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 136,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "coin_clerk"
+            }
+        ],
+        "name": "cmd-coin_clerk",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 137,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "give_coins"
+            },
+            {
+                "name": "amount",
+                "type": "int",
+                "value": 0
+            }
+        ],
+        "name": "cmd-give_coins",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 138,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "if_coins"
+            },
+            {
+                "name": "amount",
+                "type": "int",
+                "value": 0
+            },
+            {
+                "name": "comparison",
+                "propertyType": "compare-op",
+                "type": "string",
+                "value": "gte"
+            },
+            {
+                "name": "else",
+                "type": "list",
+                "value": []
+            },
+            {
+                "name": "then",
+                "type": "list",
+                "value": []
+            }
+        ],
+        "name": "cmd-if_coins",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 139,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "prize_counter"
+            },
+            {
+                "name": "prizes",
+                "type": "string",
+                "value": ""
+            }
+        ],
+        "name": "cmd-prize_counter",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 140,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "slot_machine"
+            },
+            {
+                "name": "machine",
+                "type": "int",
+                "value": -1
+            }
+        ],
+        "name": "cmd-slot_machine",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 141,
+        "members": [
+            {
+                "name": "cmd",
+                "propertyType": "command-list",
+                "type": "string",
+                "value": "take_coins"
+            },
+            {
+                "name": "amount",
+                "type": "int",
+                "value": 0
+            }
+        ],
+        "name": "cmd-take_coins",
+        "type": "class",
+        "useAs": [
+            "property"
+        ]
+    },
+    {
+        "id": 135,
+        "name": "pokemon-service",
+        "storageType": "string",
+        "type": "enum",
+        "values": [
+            "move_deleter",
+            "move_relearner",
+            "name_rater"
+        ],
+        "valuesAsFlags": false
     }
 ]

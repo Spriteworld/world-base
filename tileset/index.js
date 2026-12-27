@@ -27,22 +27,39 @@ import * as ow_pokemon_shiny_dimensions from '@Worlds/_base/pokemon/overworld/po
 import statuses_sheet from '@Tileset/statuses.png';
 import pokecenter_ball    from '@Tileset/pokecenter_ball.png';
 import pokecenter_monitor from '@Tileset/pokecenter_monitor.png';
+import rock_smash_rock    from '@Tileset/rock_smash_rock.png';
+import berry_trees        from '@Tileset/berry_trees.png';
+import berry_sparkle      from '@Tileset/berry_sparkle.png';
+import terrain            from '@Tileset/terrain.png';
+import bubble             from '@Tileset/bubble.png';
+import brendan_underwater from '@Worlds/_base/characters/sprites/brendan_underwater.png';
+import may_underwater     from '@Worlds/_base/characters/sprites/may_underwater.png';
+import doors              from '@Tileset/doors.png';
+import itemfinder_arrow   from '@Tileset/itemfinder_arrow.png';
+import step_effects       from '@Tileset/step_effects.png';
+import emotes             from '@Tileset/emotes.png';
+import follower_emotes    from '@Tileset/follower_emotes.png';
+import raise_hand         from '@Tileset/raise_hand.png';
 
 import base_surf    from '@Worlds/_base/characters/sprites/base_surf.png';
 import red          from '@Worlds/_base/characters/sprites/red.png';
 import red_bike     from '@Worlds/_base/characters/sprites/red_bike.png';
 import red_run      from '@Worlds/_base/characters/sprites/red_run.png';
 import red_surf     from '@Worlds/_base/characters/sprites/red_surf.png';
+import red_fish     from '@Worlds/_base/characters/sprites/red_fish.png';
 import leaf         from '@Worlds/_base/characters/sprites/leaf.png';
 import leaf_bike    from '@Worlds/_base/characters/sprites/leaf_bike.png';
 import leaf_run     from '@Worlds/_base/characters/sprites/leaf_run.png';
 import leaf_surf    from '@Worlds/_base/characters/sprites/leaf_surf.png';
+import leaf_fish    from '@Worlds/_base/characters/sprites/leaf_fish.png';
 import brendan      from '@Worlds/_base/characters/sprites/brendan.png';
 import brendan_bike from '@Worlds/_base/characters/sprites/brendan_bike.png';
 import brendan_surf from '@Worlds/_base/characters/sprites/brendan_surf.png';
+import brendan_fish from '@Worlds/_base/characters/sprites/brendan_fish.png';
 import may          from '@Worlds/_base/characters/sprites/may.png';
 import may_bike     from '@Worlds/_base/characters/sprites/may_bike.png';
 import may_surf     from '@Worlds/_base/characters/sprites/may_surf.png';
+import may_fish     from '@Worlds/_base/characters/sprites/may_fish.png';
 
 import trainers, { sprites, trainer } from '@Worlds/_base/characters';
 
@@ -87,16 +104,20 @@ export default {
   red_bike,
   red_run,
   red_surf,
+  red_fish,
   leaf,
   leaf_bike,
   leaf_run,
   leaf_surf,
+  leaf_fish,
   brendan,
   brendan_bike,
   brendan_surf,
+  brendan_fish,
   may,
   may_bike,
   may_surf,
+  may_fish,
 
   sprites,
   trainers,
@@ -110,4 +131,17 @@ export default {
   statuses_sheet,
   pokecenter_ball,
   pokecenter_monitor,
+  rock_smash_rock,
+  berry_trees,
+  berry_sparkle,
+  terrain,
+  bubble,
+  brendan_underwater,
+  may_underwater,
+  doors,
+  itemfinder_arrow,
+  step_effects,
+  emotes,
+  follower_emotes,
+  raise_hand,
 };

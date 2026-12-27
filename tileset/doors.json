@@ -1,0 +1,82 @@
+{
+  "general": {
+    "row": 0,
+    "slides": false
+  },
+  "sliding_single": {
+    "row": 1,
+    "slides": true
+  },
+  "sliding_double": {
+    "row": 2,
+    "slides": true
+  },
+  "pallet": {
+    "row": 3,
+    "slides": false
+  },
+  "oaks_lab": {
+    "row": 4,
+    "slides": false
+  },
+  "viridian": {
+    "row": 5,
+    "slides": false
+  },
+  "pewter": {
+    "row": 6,
+    "slides": false
+  },
+  "saffron": {
+    "row": 7,
+    "slides": false
+  },
+  "silph_co": {
+    "row": 8,
+    "slides": true
+  },
+  "cerulean": {
+    "row": 9,
+    "slides": false
+  },
+  "lavender": {
+    "row": 10,
+    "slides": false
+  },
+  "vermilion": {
+    "row": 11,
+    "slides": false
+  },
+  "dept_store": {
+    "row": 12,
+    "slides": true
+  },
+  "fuchsia": {
+    "row": 13,
+    "slides": false
+  },
+  "safari_zone": {
+    "row": 14,
+    "slides": true
+  },
+  "cinnabar_lab": {
+    "row": 15,
+    "slides": false
+  },
+  "dept_store_elevator": {
+    "row": 16,
+    "slides": true
+  },
+  "hideout_elevator": {
+    "row": 17,
+    "slides": true
+  },
+  "silph_co_elevator": {
+    "row": 18,
+    "slides": true
+  },
+  "ss_anne": {
+    "row": 19,
+    "slides": false
+  }
+}

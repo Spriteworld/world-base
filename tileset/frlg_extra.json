@@ -1,12 +1,12 @@
 {
  "columns": 8,
  "image": "frlg_extra.png",
- "imageheight": 7680,
+ "imageheight": 7840,
  "imagewidth": 256,
  "margin": 0,
  "name": "frlg_extra",
  "spacing": 0,
- "tilecount": 1918,
+ "tilecount": 1953,
  "tiledversion": "1.12.1",
  "tileheight": 32,
  "tilewidth": 32,
@@ -1300,6 +1300,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "trash_bin"
     }
    ]
   },
@@ -2170,6 +2175,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "tasty_food"
     }
    ]
   },
@@ -2180,6 +2190,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "trash_bin"
     }
    ]
   },
@@ -2210,6 +2225,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "kitchen"
     }
    ]
   },
@@ -2220,6 +2240,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "kitchen"
     }
    ]
   },
@@ -2280,6 +2305,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "kitchen"
     }
    ]
   },
@@ -2290,6 +2320,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "kitchen"
     }
    ]
   },
@@ -2300,6 +2335,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "tasty_food"
     }
    ]
   },
@@ -2360,6 +2400,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "town_map"
     }
    ]
   },
@@ -2370,6 +2415,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "town_map"
     }
    ]
   },
@@ -2410,6 +2460,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "bookshelf"
     }
    ]
   },
@@ -2660,6 +2715,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "cup"
     }
    ]
   },
@@ -2820,6 +2880,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "cup"
     }
    ]
   },
@@ -4315,6 +4380,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "blueprints"
     }
    ]
   },
@@ -4345,6 +4415,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "blueprints"
     }
    ]
   },
@@ -5005,6 +5080,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "blueprints"
     }
    ]
   },
@@ -5175,6 +5255,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "computer"
     }
    ]
   },
@@ -8185,6 +8270,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "computer"
     }
    ]
   },
@@ -12650,6 +12740,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "power_plant_machine"
     }
    ]
   },
@@ -12660,6 +12755,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "power_plant_machine"
     }
    ]
   },
@@ -12670,6 +12770,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "power_plant_machine"
     }
    ]
   },
@@ -12690,6 +12795,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "power_plant_machine"
     }
    ]
   },
@@ -12700,6 +12810,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "power_plant_machine"
     }
    ]
   },
@@ -12710,6 +12825,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "power_plant_machine"
     }
    ]
   },
@@ -12800,6 +12920,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "blinking_lights"
     }
    ]
   },
@@ -13620,6 +13745,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "cabinet"
     }
    ]
   },
@@ -13890,6 +14020,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "cabinet"
     }
    ]
   },
@@ -14180,6 +14315,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "burglary"
     }
    ]
   },
@@ -14300,6 +14440,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "burglary"
     }
    ]
   },
@@ -14360,6 +14505,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "burglary"
     }
    ]
   },
@@ -14410,6 +14560,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "burglary"
     }
    ]
   },
@@ -14420,6 +14575,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "burglary"
     }
    ]
   },
@@ -17975,6 +18135,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "painting"
     }
    ]
   },
@@ -18225,6 +18390,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "computer"
     }
    ]
   },
@@ -18245,6 +18415,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "power_plant_machine"
     }
    ]
   },
@@ -18255,6 +18430,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "power_plant_machine"
     }
    ]
   },
@@ -18305,6 +18485,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "power_plant_machine"
     }
    ]
   },
@@ -18315,6 +18500,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "power_plant_machine"
     }
    ]
   },
@@ -18975,6 +19165,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "cabinet"
     }
    ]
   },
@@ -19465,6 +19660,11 @@
      "name": "ge_collide",
      "type": "bool",
      "value": true
+    },
+    {
+     "name": "sw_read",
+     "type": "string",
+     "value": "cabinet"
     }
    ]
   },
@@ -19850,6 +20050,356 @@
   },
   {
    "id": 1917,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1918,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1919,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1920,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1921,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1922,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1923,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1924,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1925,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1926,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1927,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1928,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1929,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1930,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1931,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1932,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1933,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1934,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1935,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1936,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1937,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1938,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1939,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1940,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1941,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1942,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1943,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1944,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1945,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1946,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1947,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1948,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1949,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1950,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1951,
+   "properties": [
+    {
+     "name": "ge_collide",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 1952,
    "properties": [
     {
      "name": "ge_collide",

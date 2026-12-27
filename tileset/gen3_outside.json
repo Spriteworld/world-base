@@ -309,6 +309,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -318,6 +323,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -327,6 +337,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -453,6 +468,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -462,6 +482,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -471,6 +496,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -597,6 +627,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -606,6 +641,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -615,6 +655,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -624,6 +669,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -633,6 +683,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -768,6 +823,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -777,6 +837,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -7094,6 +7159,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_sign"
                 }]
         }, 
         {
@@ -7103,6 +7173,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_sign"
                 }]
         }, 
         {
@@ -7904,6 +7979,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"center_sign"
                 }]
         }, 
         {
@@ -7913,6 +7993,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"center_sign"
                 }]
         }, 
         {

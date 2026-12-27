@@ -2649,6 +2649,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -2739,6 +2744,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
@@ -2757,6 +2767,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":false
+                },
+                {
+                 "name":"sw_sand",
+                 "type":"bool",
+                 "value":true
                 }]
         }, 
         {
