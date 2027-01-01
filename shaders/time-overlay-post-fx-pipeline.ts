@@ -1,3 +1,5 @@
+import { CONE_GLSL } from './cone.js';
+
 /**
  * Time-of-day overlay. Single-pass tint + desaturation blend — replaces the
  * old TimeOverlay scene's full-screen tinted image. The controller
@@ -7,7 +9,8 @@
  * Light awareness: when uLightCount > 0, each pixel computes a metaball
  * field from registered lights (same maths as the Darkness shader). The
  * field 0..1+ scales DOWN the desaturation and tint where lit, so torches
- * carve full-colour pockets out of nighttime grey.
+ * carve full-colour pockets out of nighttime grey. One light may be a cone
+ * (the bike's lamp): it lifts the night over its own shape instead.
  *
  * Setting uAlpha = 0 AND uDesat = 0 short-circuits — daytime pays nothing.
  */
@@ -28,12 +31,16 @@ uniform float uAlpha;
 uniform float uDesat;          // 0 = no change, 1 = full grayscale
 uniform vec3  uLights[MAX_LIGHTS];   // (worldX_px, worldY_px, radius_px)
 uniform int   uLightCount;
+uniform vec3  uCone;           // (worldX_px, worldY_px, length_px); length 0 = no cone
+uniform vec4  uConeShape;      // (dirX, dirY, spread, start)
 uniform vec2  uResolution;
 uniform vec2  uScroll;
 uniform float uLightSatRecover; // 0..1: how much of uDesat the lights undo
 uniform float uLightTintRecover;// 0..1: how much of uAlpha the lights undo
 
 varying vec2 outTexCoord;
+
+${CONE_GLSL}
 
 void main() {
   vec4 src = texture2D(uMainSampler, outTexCoord);
@@ -45,9 +52,9 @@ void main() {
   // Compute per-pixel light field — same formula as DARKNESS_LIQUID_POST_FX.
   // uv flip matches the convention used by the water/darkness/rain shaders.
   float lit = 0.0;
+  vec2 uv = vec2(outTexCoord.x, 1.0 - outTexCoord.y);
+  vec2 worldPx = uv * uResolution + uScroll;
   if (uLightCount > 0) {
-    vec2 uv = vec2(outTexCoord.x, 1.0 - outTexCoord.y);
-    vec2 worldPx = uv * uResolution + uScroll;
     float field = 0.0;
     for (int i = 0; i < MAX_LIGHTS; i++) {
       if (i >= uLightCount) break;
@@ -58,6 +65,9 @@ void main() {
     }
     // smoothstep so the edge of "lit" feathers naturally with the glow.
     lit = smoothstep(0.5, 1.5, field);
+  }
+  if (uCone.z > 0.0) {
+    lit = max(lit, coneLight(worldPx - uCone.xy, uConeShape.xy, uCone.z, uConeShape.z, uConeShape.w));
   }
 
   // Effective desat / alpha drop where lit. uLightSatRecover = 1 fully restores
@@ -77,6 +87,10 @@ void main() {
 }
 `;
 
+/** A light's `cone`: the way it shines (a unit vector) and its shape, as in cone.js. */
+type Cone = { dx: number; dy: number; spread: number; start: number };
+type Light = { x: number; y: number; radius: number; cone?: Cone };
+
 export class TimeOverlayPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline {
   static readonly MAX_LIGHTS = MAX_LIGHTS;
 
@@ -85,6 +99,7 @@ export class TimeOverlayPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.P
   private _desat: number;
   private _lightData: Float32Array;
   private _lightCount: number;
+  private _cone: Light | null;
   private _resW: number;
   private _resH: number;
   private _scrollX: number;
@@ -100,6 +115,7 @@ export class TimeOverlayPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.P
     this._desat       = 0;
     this._lightData   = new Float32Array(MAX_LIGHTS * 3);
     this._lightCount  = 0;
+    this._cone        = null;
     this._resW        = game.scale.width;
     this._resH        = game.scale.height;
     this._scrollX     = 0;
@@ -119,12 +135,16 @@ export class TimeOverlayPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.P
     this._satRecover  = Math.max(0, Math.min(1, satAmt));
     this._tintRecover = Math.max(0, Math.min(1, tintAmt));
   }
-  setLights(lights: ReadonlyArray<{ x: number; y: number; radius: number }>) {
-    const count = Math.min(lights.length, MAX_LIGHTS);
-    for (let i = 0; i < count; i++) {
-      this._lightData[i * 3 + 0] = lights[i].x;
-      this._lightData[i * 3 + 1] = lights[i].y;
-      this._lightData[i * 3 + 2] = lights[i].radius;
+  setLights(lights: ReadonlyArray<Light>) {
+    let count = 0;
+    this._cone = null;
+    for (const l of lights) {
+      if (l.cone) { this._cone = l; continue; }
+      if (count >= MAX_LIGHTS) continue;
+      this._lightData[count * 3 + 0] = l.x;
+      this._lightData[count * 3 + 1] = l.y;
+      this._lightData[count * 3 + 2] = l.radius;
+      count++;
     }
     this._lightCount = count;
   }
@@ -147,6 +167,9 @@ export class TimeOverlayPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.P
     this.set1f('uDesat',            this._desat);
     this.set3fv('uLights',          this._lightData);
     this.set1i('uLightCount',       this._lightCount);
+    const c = this._cone;
+    this.set3f('uCone',             c?.x ?? 0, c?.y ?? 0, c?.radius ?? 0);
+    this.set4f('uConeShape',        c?.cone?.dx ?? 0, c?.cone?.dy ?? 0, c?.cone?.spread ?? 0, c?.cone?.start ?? 1);
     this.set2f('uResolution',       rw, rh);
     this.set2f('uScroll',           sx, sy);
     this.set1f('uLightSatRecover',  this._satRecover);

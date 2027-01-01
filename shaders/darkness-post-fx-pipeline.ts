@@ -1,3 +1,5 @@
+import { CONE_GLSL } from './cone.js';
+
 /**
  * Darkness post-FX pipeline.
  *
@@ -12,6 +14,9 @@
  * pixel coordinates. The shader subtracts `uScroll` (camera scroll) per-pixel
  * so registered lights stay anchored in world space without the controller
  * having to recompute screen-local positions every frame.
+ *
+ * One light may be a cone (the bike's lamp): it lights its own shape and stays
+ * out of the field, so it doesn't swell the circles it crosses.
  */
 
 const MAX_LIGHTS = 16;
@@ -20,7 +25,9 @@ const frag = `
 #define SHADER_NAME DARKNESS_LIQUID_POST_FX
 #define MAX_LIGHTS ${MAX_LIGHTS}
 
-#ifdef GL_ES
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float; // squared world distances overflow a phone's mediump
+#else
 precision mediump float;
 #endif
 
@@ -31,11 +38,15 @@ uniform vec2  uScroll;
 uniform vec2  uMapSize;
 uniform vec3  uLights[MAX_LIGHTS];
 uniform int   uLightCount;
+uniform vec3  uCone;        // (worldX_px, worldY_px, length_px); length 0 = no cone
+uniform vec4  uConeShape;   // (dirX, dirY, spread, start)
 uniform float uThreshold;
 uniform float uSoftness;
 uniform float uHasZoneMask;
 
 varying vec2 outTexCoord;
+
+${CONE_GLSL}
 
 void main() {
   // Phaser's post-FX outTexCoord is Y-flipped (OpenGL framebuffer: Y=0 at
@@ -58,6 +69,9 @@ void main() {
   float lo  = uThreshold * (1.0 - uSoftness);
   float hi  = uThreshold * (1.0 + uSoftness);
   float lit = smoothstep(lo, hi, field);
+  if (uCone.z > 0.0) {
+    lit = max(lit, coneLight(worldPx - uCone.xy, uConeShape.xy, uCone.z, uConeShape.z, uConeShape.w));
+  }
 
   float zoneFactor = 1.0;
   if (uHasZoneMask > 0.5) {
@@ -74,11 +88,16 @@ void main() {
 }
 `;
 
+/** A light's `cone`: the way it shines (a unit vector) and its shape, as in cone.js. */
+type Cone = { dx: number; dy: number; spread: number; start: number };
+type ConeLight = { x: number; y: number; radius: number; cone: Cone };
+
 export class DarknessPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline {
   static readonly MAX_LIGHTS = MAX_LIGHTS;
 
   private _lightData: Float32Array;
   private _lightCount: number;
+  private _cone: ConeLight | null;
   private _threshold: number;
   private _softness: number;
   private _resW: number;
@@ -86,6 +105,7 @@ export class DarknessPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.Post
   private _scrollX: number;
   private _scrollY: number;
   private _cam: Phaser.Cameras.Scene2D.Camera | null;
+  private _source: (() => void) | null;
   private _zoneMaskTex: any;
   private _mapW: number;
   private _mapH: number;
@@ -94,6 +114,7 @@ export class DarknessPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.Post
     super({ game, fragShader: frag });
     this._lightData  = new Float32Array(MAX_LIGHTS * 3);
     this._lightCount = 0;
+    this._cone       = null;
     this._threshold  = 1.0;
     this._softness   = 0.35;
     this._resW       = game.scale.width;
@@ -101,6 +122,7 @@ export class DarknessPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.Post
     this._scrollX    = 0;
     this._scrollY    = 0;
     this._cam        = null;
+    this._source     = null;
     this._zoneMaskTex = null;
     this._mapW       = 1;
     this._mapH       = 1;
@@ -108,6 +130,11 @@ export class DarknessPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.Post
 
   setCamera(cam: Phaser.Cameras.Scene2D.Camera | null) {
     this._cam = cam;
+  }
+
+  /** Called before every frame is drawn, to set the lights and the resolution. */
+  setSource(source: (() => void) | null) {
+    this._source = source;
   }
 
   setLights(lights: ReadonlyArray<{ x: number; y: number; radius: number }>) {
@@ -118,6 +145,11 @@ export class DarknessPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.Post
       this._lightData[i * 3 + 2] = lights[i].radius;
     }
     this._lightCount = count;
+  }
+
+  /** The one light that is a cone, or null. */
+  setCone(cone: ConeLight | null) {
+    this._cone = cone;
   }
 
   setThreshold(t: number) {
@@ -151,6 +183,7 @@ export class DarknessPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.Post
   }
 
   onPreRender(): void {
+    this._source?.();
     // Read scroll directly from the bound camera at render time rather than
     // from values cached during scene UPDATE — Phaser updates camera scroll
     // during its render phase, so any cached value set in UPDATE lags the
@@ -177,6 +210,9 @@ export class DarknessPostFxPipeline extends Phaser.Renderer.WebGL.Pipelines.Post
 
     this.set3fv('uLights', this._lightData);
     this.set1i('uLightCount', this._lightCount);
+    const c = this._cone;
+    this.set3f('uCone', c?.x ?? 0, c?.y ?? 0, c?.radius ?? 0);
+    this.set4f('uConeShape', c?.cone.dx ?? 0, c?.cone.dy ?? 0, c?.cone.spread ?? 0, c?.cone.start ?? 1);
     this.set1f('uThreshold', this._threshold);
     this.set1f('uSoftness',  this._softness);
     this.set2f('uResolution', rw, rh);

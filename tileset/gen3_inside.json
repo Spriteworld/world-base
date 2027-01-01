@@ -4837,6 +4837,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"tools"
                 }]
         }, 
         {
@@ -4892,6 +4897,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"poster"
                 }]
         }, 
         {
@@ -5145,6 +5155,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -5154,6 +5169,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {
@@ -5163,6 +5183,11 @@
                  "name":"ge_collide",
                  "type":"bool",
                  "value":true
+                },
+                {
+                 "name":"sw_read",
+                 "type":"string",
+                 "value":"mart_shelf"
                 }]
         }, 
         {

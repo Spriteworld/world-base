@@ -27,19 +27,29 @@ import * as ow_pokemon_shiny_dimensions from '@Worlds/_base/pokemon/overworld/po
 import statuses_sheet from '@Tileset/statuses.png';
 import pokecenter_ball    from '@Tileset/pokecenter_ball.png';
 import pokecenter_monitor from '@Tileset/pokecenter_monitor.png';
+import hof_monitor        from '@Tileset/hof_monitor.png';
 import rock_smash_rock    from '@Tileset/rock_smash_rock.png';
+import tm_ball            from '@Tileset/tm_ball.png';
 import berry_trees        from '@Tileset/berry_trees.png';
 import berry_sparkle      from '@Tileset/berry_sparkle.png';
 import terrain            from '@Tileset/terrain.png';
 import bubble             from '@Tileset/bubble.png';
+import ash_puff           from '@Tileset/ash_puff.png';
+import weather_ash        from '@Tileset/weather_ash.png';
+import weather_leaf       from '@Tileset/weather_leaf.png';
+import weather_petal      from '@Tileset/weather_petal.png';
+import weather_wind       from '@Tileset/weather_wind.png';
 import brendan_underwater from '@Worlds/_base/characters/sprites/brendan_underwater.png';
 import may_underwater     from '@Worlds/_base/characters/sprites/may_underwater.png';
+import fly_bird           from '@Tileset/fly_bird.png';
 import doors              from '@Tileset/doors.png';
+import follower_balls     from '@Tileset/follower_balls.png';
 import itemfinder_arrow   from '@Tileset/itemfinder_arrow.png';
 import step_effects       from '@Tileset/step_effects.png';
 import emotes             from '@Tileset/emotes.png';
 import follower_emotes    from '@Tileset/follower_emotes.png';
 import raise_hand         from '@Tileset/raise_hand.png';
+import raise_hand_wide    from '@Tileset/raise_hand_wide.png';
 
 import base_surf    from '@Worlds/_base/characters/sprites/base_surf.png';
 import red          from '@Worlds/_base/characters/sprites/red.png';
@@ -131,17 +141,27 @@ export default {
   statuses_sheet,
   pokecenter_ball,
   pokecenter_monitor,
+  hof_monitor,
   rock_smash_rock,
+  tm_ball,
   berry_trees,
   berry_sparkle,
   terrain,
   bubble,
+  ash_puff,
+  weather_ash,
+  weather_leaf,
+  weather_petal,
+  weather_wind,
   brendan_underwater,
   may_underwater,
+  fly_bird,
   doors,
+  follower_balls,
   itemfinder_arrow,
   step_effects,
   emotes,
   follower_emotes,
   raise_hand,
+  raise_hand_wide,
 };
